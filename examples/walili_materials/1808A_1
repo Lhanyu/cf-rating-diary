@@ -1,0 +1,56 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+#define int long long
+#define endl '\n'
+#define px first
+#define py second
+
+const int inf = 0x3f3f3f3f;
+const int N=1e5+10;
+int res[10];
+pair <int,int> p[N];
+void oper()
+{
+    int l,r;cin>>l>>r;
+    if(r-l>=100)
+    {
+        if(r%100>=90)
+        cout<<(r/100*100)+90<<endl;
+        else 
+        cout<<(l/100*100)+90<<endl;
+    }
+    else
+    {
+        int cnt2=0;
+        int ans=0;
+        for(int i=l;i<=r;i++)
+        {
+            memset(res,0,sizeof res);
+            int x=i;
+            int cnt1=0;
+            while(x)
+            {
+                res[cnt1++]=x%10;
+                x/=10;
+            }
+            //for(int j=cnt1-1;j>=0;j--)cout<<res[j];cout<<endl;
+            ans=*max_element(res,res+cnt1)-*min_element(res,res+cnt1);
+            p[cnt2++]={ans,i};
+        }
+        sort(p,p+cnt2);
+        cout<<p[cnt2-1].py<<endl;
+    }
+}
+
+signed main()
+{
+    ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+    int ttt = 1; cin >> ttt;
+    while(ttt--)
+    oper();
+    
+    return 0;
+}
+Wrong answer on pretest 2

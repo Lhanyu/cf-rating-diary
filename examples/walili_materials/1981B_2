@@ -1,0 +1,61 @@
+#include <iostream>
+#include <algorithm>
+#include <cmath>
+#include <queue>
+#include <set>
+#include <map>
+#include <vector>
+#include <numeric>
+#include <string>
+#include <iomanip>
+using namespace std;
+using  ll = long long;
+ll ttt = 1;
+#define endl '\n'
+#define yes cout<<"Yes"<<endl;
+#define no cout<<"No"<<endl;
+#define mii min_element
+#define mxx max_element
+#define all(x) x.begin(),x.end()
+#define alll(x) x.begin()+1,x.end()
+ll gcd(ll a, ll b) { return b ? gcd(b, a % b) : a; }
+void oper(ll testcase)
+{
+    ll n,m;
+    cin>>n>>m;
+    n++;
+    ll ans=0;
+    for(int pod=1;pod<=1e18;pod*=2)
+    {
+        ll len=pod*2;
+        ll sum=n;
+        sum%=len;
+        if((n!=0 && sum==0 || sum>pod))
+        {
+            ans+=pod;
+        }
+        else
+        {
+            ll left=sum;
+            if(n<=pod) left=1000000000000;
+            ll right=pod-sum+1;
+            //cout<<left<<' '<<right<<endl;
+            if(min(left,right)<=m) ans+=pod;
+        }
+    }
+    cout<<ans<<endl;
+}
+
+int main()
+{
+    ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+    cin >> ttt;
+    cout<<fixed<<setprecision(12);
+    for (ll i = 1; i <= ttt; i++)
+        oper(i);
+
+    return 0;
+}
+
+
+Runtime error on pretest 1

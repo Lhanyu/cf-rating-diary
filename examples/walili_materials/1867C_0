@@ -1,0 +1,72 @@
+This is an interactive problem!
+
+salyg1n gave Alice a set 𝑆 of 𝑛 distinct integers 𝑠1,𝑠2,…,𝑠𝑛 (0≤𝑠𝑖≤109). Alice decided to play a game with this set against Bob. The rules of the game are as follows:
+
+Players take turns, with Alice going first.
+In one move, Alice adds one number 𝑥 (0≤𝑥≤109) to the set 𝑆. The set 𝑆 must not contain the number 𝑥 at the time of the move.
+In one move, Bob removes one number 𝑦 from the set 𝑆. The set 𝑆 must contain the number 𝑦 at the time of the move. Additionally, the number 𝑦 must be strictly smaller than the last number added by Alice.
+The game ends when Bob cannot make a move or after 2⋅𝑛+1 moves (in which case Alice's move will be the last one).
+The result of the game is MEX†(𝑆) (𝑆 at the end of the game).
+Alice aims to maximize the result, while Bob aims to minimize it.
+Let 𝑅 be the result when both players play optimally. In this problem, you play as Alice against the jury program playing as Bob. Your task is to implement a strategy for Alice such that the result of the game is always at least 𝑅.
+
+† MEX of a set of integers 𝑐1,𝑐2,…,𝑐𝑘 is defined as the smallest non-negative integer 𝑥 which does not occur in the set 𝑐. For example, MEX({0,1,2,4}) = 3.
+
+Input
+The first line contains an integer 𝑡 (1≤𝑡≤105) - the number of test cases.
+
+Interaction
+The interaction between your program and the jury program begins with reading an integer 𝑛 (1≤𝑛≤105) - the size of the set 𝑆 before the start of the game.
+
+Then, read one line - 𝑛 distinct integers 𝑠𝑖 (0≤𝑠1<𝑠2<…<𝑠𝑛≤109) - the set 𝑆 given to Alice.
+
+To make a move, output an integer 𝑥 (0≤𝑥≤109) - the number you want to add to the set 𝑆. 𝑆 must not contain 𝑥 at the time of the move. Then, read one integer 𝑦 (−2≤𝑦≤109).
+
+If 0≤𝑦≤109 - Bob removes the number 𝑦 from the set 𝑆. It's your turn!
+If 𝑦 = −1 - the game is over. After this, proceed to handle the next test case or terminate the program if it was the last test case.
+Otherwise, 𝑦 = −2. This means that you made an invalid query. Your program should immediately terminate to receive the verdict Wrong Answer. Otherwise, it may receive any other verdict.
+After printing a query do not forget to output the end of line and flush the output. Otherwise, you will get Idleness limit exceeded. To do this, use:
+
+fflush(stdout) or cout.flush() in C++;
+System.out.flush() in Java;
+flush(output) in Pascal;
+stdout.flush() in Python;
+see the documentation for other languages.
+It is guaranteed that the sum of 𝑛 over all test cases does not exceed 105.
+Do not attempt to hack this problem.
+
+Example
+inputCopy
+3
+5
+1 2 3 5 7
+
+7
+
+5
+
+-1
+
+3
+0 1 2
+
+0
+
+-1
+
+3
+5 7 57
+
+-1
+outputCopy
+8
+
+57
+
+0
+
+3
+
+0
+
+0
